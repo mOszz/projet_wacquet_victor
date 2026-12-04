@@ -1,0 +1,32 @@
+<div class="page-head">
+  <h2>Mes favoris</h2>
+  @if (favorites().length) {
+    <button type="button" class="btn btn-danger" (click)="clearAll()">
+      Vider tous mes favoris
+    </button>
+  }
+</div>
+
+@if (favorites().length) {
+  <ul class="list">
+    @for (pollution of favorites(); track pollution.id) {
+      <li class="panel item">
+        <div class="item-main">
+          <span class="tag" [class]="typeTags[pollution.type]">{{ pollution.type }}</span>
+          <h3>
+            <a [routerLink]="['/pollutions', pollution.id]">{{ pollution.titre }}</a>
+          </h3>
+          <p class="meta">
+            {{ pollution.dateObservation | date: 'longDate' }} · {{ pollution.lieu }}
+          </p>
+        </div>
+        <app-favorite-button [pollution]="pollution" />
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="notice">
+    Aucun favori enregistré. Cliquez sur ☆ dans la <a routerLink="/pollutions">liste</a> pour
+    épingler une pollution.
+  </p>
+}

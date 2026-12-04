@@ -20,6 +20,12 @@
       <a class="tab" routerLink="/users" routerLinkActive ariaCurrentWhenActive="page">
         Utilisateurs
       </a>
+      <a class="tab" routerLink="/favoris" routerLinkActive ariaCurrentWhenActive="page">
+        Favoris
+        <span class="badge" [attr.aria-label]="favoritesCount() + ' favori(s)'">
+          {{ favoritesCount() }}
+        </span>
+      </a>
       @if (auth.currentUser(); as user) {
         <span class="session">
           Connecté : <strong>{{ user.login }}</strong>
@@ -42,6 +48,10 @@
 <main class="container">
   <router-outlet />
 </main>
+
+@if (toast.message(); as message) {
+  <p class="toast" role="status">{{ message }}</p>
+}
 
 <footer class="site-footer">
   <div class="container">♻ Pollution Tracker · Ensemble, protégeons notre environnement</div>

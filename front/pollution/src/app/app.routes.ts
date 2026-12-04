@@ -15,6 +15,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/user-list/user-list').then((m) => m.UserList),
   },
   {
+    path: 'favoris',
+    title: 'Mes favoris · Pollution Tracker',
+    loadComponent: () => import('./pages/favorites/favorites').then((m) => m.Favorites),
+  },
+  {
     path: 'login',
     title: 'Connexion · Pollution Tracker',
     canActivate: [guestGuard],

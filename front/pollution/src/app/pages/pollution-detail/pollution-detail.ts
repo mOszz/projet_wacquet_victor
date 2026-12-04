@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { FavoriteButton } from '../../components/favorite-button/favorite-button';
+import { RemoveFavorite } from '../../core/states/favorites/favorites.actions';
 import { PollutionRecap } from '../../components/pollution-recap/pollution-recap';
 import { Pollution } from '../../models/pollution.model';
 import { AuthService } from '../../services/auth.service';
@@ -8,13 +11,14 @@ import { PollutionService } from '../../services/pollution.service';
 
 @Component({
   selector: 'app-pollution-detail',
-  imports: [PollutionRecap, RouterLink],
+  imports: [PollutionRecap, RouterLink, FavoriteButton],
   templateUrl: './pollution-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PollutionDetail {
   private readonly pollutionService = inject(PollutionService);
   private readonly router = inject(Router);
+  private readonly store = inject(Store);
 
   /** Editing and deleting are reserved to logged-in users. */
   protected readonly isLoggedIn = inject(AuthService).isLoggedIn;
@@ -39,7 +43,11 @@ export class PollutionDetail {
     this.deleteError.set(null);
 
     this.pollutionService.delete(pollution.id).subscribe({
-      next: () => this.router.navigate(['/pollutions']),
+      next: () => {
+        // A deleted pollution must not stay in the favorites.
+        this.store.dispatch(new RemoveFavorite(pollution.id));
+        this.router.navigate(['/pollutions']);
+      },
       error: () => {
         this.deleteError.set('La suppression a échoué, réessayez.');
         this.deleting.set(false);

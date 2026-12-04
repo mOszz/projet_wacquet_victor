@@ -3,6 +3,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { FavoriteButton } from '../../components/favorite-button/favorite-button';
+import { RemoveFavorite } from '../../core/states/favorites/favorites.actions';
 import {
   POLLUTION_TYPE_TAGS,
   POLLUTION_TYPES,
@@ -16,13 +19,21 @@ import { PollutionService } from '../../services/pollution.service';
 
 @Component({
   selector: 'app-pollution-list',
-  imports: [DatePipe, FormsModule, RouterLink, PollutionLevelPipe, HighlightPollutionDirective],
+  imports: [
+    DatePipe,
+    FormsModule,
+    RouterLink,
+    PollutionLevelPipe,
+    HighlightPollutionDirective,
+    FavoriteButton,
+  ],
   templateUrl: './pollution-list.html',
   styleUrl: './pollution-list.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PollutionList {
   private readonly pollutionService = inject(PollutionService);
+  private readonly store = inject(Store);
 
   /** Deleting is reserved to logged-in users. */
   protected readonly isLoggedIn = inject(AuthService).isLoggedIn;
@@ -85,6 +96,8 @@ export class PollutionList {
       next: () => {
         // Update the list locally instead of reloading everything from the API.
         this.pollutions.update((list) => list.filter((p) => p.id !== pollution.id));
+        // A deleted pollution must not stay in the favorites.
+        this.store.dispatch(new RemoveFavorite(pollution.id));
         this.deletingId.set(null);
       },
       error: () => {
