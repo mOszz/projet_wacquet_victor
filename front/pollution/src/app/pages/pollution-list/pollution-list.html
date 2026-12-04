@@ -71,6 +71,7 @@
             </p>
           </div>
           <div class="item-actions">
+            <app-favorite-button [pollution]="pollution" />
             <a class="btn" [routerLink]="['/pollutions', pollution.id]">Détail</a>
             @if (isLoggedIn()) {
               <button
