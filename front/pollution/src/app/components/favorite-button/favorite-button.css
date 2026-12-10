@@ -1,0 +1,9 @@
+.favorite {
+  padding: 0.45rem 0.7rem;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.favorite.active {
+  background: var(--nature-ochre);
+}

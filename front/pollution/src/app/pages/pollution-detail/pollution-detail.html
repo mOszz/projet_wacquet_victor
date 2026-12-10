@@ -13,6 +13,7 @@
   }
 
   <app-pollution-recap [pollution]="p" heading="Déclaration">
+    <app-favorite-button [pollution]="p" />
     @if (isLoggedIn()) {
       <a class="btn" [routerLink]="['/pollutions', p.id, 'edit']">Modifier</a>
       <button type="button" class="btn btn-danger" [disabled]="deleting()" (click)="remove(p)">

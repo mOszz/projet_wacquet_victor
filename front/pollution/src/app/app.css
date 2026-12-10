@@ -106,3 +106,28 @@ main {
   color: var(--ink-soft);
   background: var(--sand-200);
 }
+
+.badge {
+  display: inline-block;
+  min-width: 1.5em;
+  margin-left: 0.35rem;
+  padding: 0 0.35rem;
+  text-align: center;
+  background: var(--nature-ochre);
+  border: 2px solid var(--line);
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 10;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--accent);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+}
